@@ -1,5 +1,4 @@
 name: Build VST3 (Windows)
-
 on:
   push:
   workflow_dispatch:
@@ -13,14 +12,14 @@ jobs:
       - name: Setup MSVC environment
         uses: ilammy/msvc-dev-cmd@v1
 
-      - name: Configure using Ninja
+      - name: Configure project
         run: cmake -S . -B build -G Ninja
 
-      - name: Compile plugin
-        run: cmake --build build --config Release --parallel
+      - name: Build plugin
+        run: cmake --build build --config Release --target AQWBeatGlowAI_VST3 --parallel
 
       - name: Upload VST3
         uses: actions/upload-artifact@v4
         with:
           name: AQW-BEAT-GLOW-AI-vst3
-          path: build/AQWBeatGlowAI_artefacts/Release/VST3/**
+          path: build/AQWBeatGlowAI_artefacts/Release/VST3/
